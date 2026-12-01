@@ -39,7 +39,7 @@
 
 ### Блок-схема
 
-<img width="1610" height="1769" alt="lab10" src="https://github.com/user-attachments/assets/a55ca035-c18c-4846-8b84-c4f17176ab73" />
+<img width="791" height="792" alt="lab11" src="https://github.com/user-attachments/assets/bb15e539-3b61-4265-a0e5-7586de226348" />
 
 ## 2. Реализация программы
 
