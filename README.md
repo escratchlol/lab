@@ -48,7 +48,7 @@
    
 ### Блок-схема
 
-<img width="392" height="342" alt="lab12" src="https://github.com/user-attachments/assets/dd3cec59-db6a-4887-8346-05f7834e9626" />
+<img width="992" height="1062" alt="lab22" src="https://github.com/user-attachments/assets/78cb25a5-b7c7-4bf7-86a4-09b1e9e1a790" />
 
 ## 2. Реализация программы
 
