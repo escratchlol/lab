@@ -5,7 +5,7 @@
 #define N 10
 
 unsigned char get_byte(const void* x6, int i);
-
+int size_int();
 int main()
 {
 	setlocale(LC_ALL, "Ru");
