@@ -29,7 +29,7 @@ typedef struct point Point;
 void put_point(Point z);
 float dist(Point z, Point w);
 Point midpoint(Point z, Point w);
-
+int quarter(Point z);
 
 int main() {
     setlocale(LC_ALL, "Russian");
