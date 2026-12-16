@@ -12,6 +12,7 @@ double x_a(int i);
 double f(double x);
 double summ_mas(double A[], int n, int flag);
 int count_mas(double A[], int n, int flag);
+int index_max(float A[], int n);
 int sum_index_max(float A[], int n);
 
 int main()
@@ -51,11 +52,11 @@ int main()
     }
 
     printf("Число положительных элементов= %d\n Число отрицательных элементов = % d\n сумма положительных элементов= %.4f\n сумма отрицательных элементов= %.4f\n", count_mas(B, 100, 1), count_mas(B, 100, 0), summ_mas(B, 100, 1), summ_mas(B, 100, 0));
-    printf("среднее всех чисел= %.4f\n", (summ_mas(B, 100, 1) + summ_mas(B, 100, 0)) / (count_mas(B, 100, 1) + count_mas(B, 100, 1)));
+    printf("среднее всех чисел= %.4f\n", (summ_mas(B, 100, 1) + summ_mas(B, 100, 0)) / (count_mas(B, 100, 1) + count_mas(B, 100, 0)));
 
     puts("\n\nзадание 3");
-    printf("индекс максимального элемента= %d\n", index_max(R, N));
-    printf("сумма индексов, начиная с максимального элемента= %d\n", sum_index_max(R, N));
+    printf("индекс максимального элемента= %d\n", index_max(A, N));
+    printf("сумма индексов, начиная с максимального элемента= %d\n", sum_index_max(A, N));
 
     return 0;
 
@@ -115,7 +116,7 @@ int index_max(float A[], int n) {
 int sum_index_max(float A[], int n) {
     int imax = index_max(A, n);
     int sum = 0;
-    for (int i = imax; i < n; i++)
-        sum += i;
+    for (int i = imax + 1; i < n; i++)
+        sum += i + 1;
     return sum;
 }
