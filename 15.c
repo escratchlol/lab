@@ -4,10 +4,8 @@
 #include <stdlib.h>
 #include <time.h>
 
-
 #define N 100
 #define R 7
-
 
 double fillCell(int n, int i, int j);
 int randomValue(void);
@@ -16,8 +14,6 @@ int countPairsRow(int arr[R][R]);
 int countPairsBoth(int arr[R][R]);
 int countPairsCol(int arr[R][R]);
 double avgsalary(double salary[18][12], int month);
-
-
 
 int main() {
     setlocale(LC_ALL, "Russian");
@@ -50,9 +46,16 @@ int main() {
             arr[i][j] = fillCell(n, i, j);
 
     printf("\nМассив:\n");
+    printf("     ");
+    for (int j = 0; j < cols; j++)
+        printf("%10d ", j);
+    printf("\n");
     for (int i = 0; i < rows; i++) {
+        printf("%3d: ", i);
         for (int j = 0; j < cols; j++) {
-            if (n == 3)
+            if (n == 2)
+                printf("%10c ", (char)arr[i][j]);
+            else if (n == 3)
                 printf("%10g ", arr[i][j]);
             else if (n == 5)
                 printf("%10.3f ", arr[i][j]);
@@ -74,26 +77,30 @@ int main() {
     {
     case 1:
         printf("Правый верхний угол: [%d][%d] = ", 0, cols - 1);
-        if (n == 3 || n == 5) printf("%.3f\n", arr[0][cols - 1]);
-        else                  printf("%.0f\n", arr[0][cols - 1]);
+        if (n == 2) printf("%c\n", (char)arr[0][cols - 1]);
+        else if (n == 3 || n == 5) printf("%.3f\n", arr[0][cols - 1]);
+        else printf("%.0f\n", arr[0][cols - 1]);
         break;
 
     case 2:
         printf("Левый нижний угол: [%d][%d] = ", rows - 1, 0);
-        if (n == 3 || n == 5) printf("%.3f\n", arr[rows - 1][0]);
-        else                  printf("%.0f\n", arr[rows - 1][0]);
+        if (n == 2) printf("%c\n", (char)arr[rows - 1][0]);
+        else if (n == 3 || n == 5) printf("%.3f\n", arr[rows - 1][0]);
+        else printf("%.0f\n", arr[rows - 1][0]);
         break;
 
     case 3:
         printf("Правый нижний угол: [%d][%d] = ", rows - 1, cols - 1);
-        if (n == 3 || n == 5) printf("%.3f\n", arr[rows - 1][cols - 1]);
-        else                  printf("%.0f\n", arr[rows - 1][cols - 1]);
+        if (n == 2) printf("%c\n", (char)arr[rows - 1][cols - 1]);
+        else if (n == 3 || n == 5) printf("%.3f\n", arr[rows - 1][cols - 1]);
+        else printf("%.0f\n", arr[rows - 1][cols - 1]);
         break;
 
     case 4:
         printf("Левый верхний угол: [%d][%d] = ", 0, 0);
-        if (n == 3 || n == 5) printf("%.3f\n", arr[0][0]);
-        else                  printf("%.0f\n", arr[0][0]);
+        if (n == 2) printf("%c\n", (char)arr[0][0]);
+        else if (n == 3 || n == 5) printf("%.3f\n", arr[0][0]);
+        else printf("%.0f\n", arr[0][0]);
         break;
 
     case 5:
@@ -104,8 +111,9 @@ int main() {
         }
         int j_rand = rand() % cols;
         printf("Вторая строка: [%d][%d] = ", 1, j_rand);
-        if (n == 3 || n == 5) printf("%.3f\n", arr[1][j_rand]);
-        else                  printf("%.0f\n", arr[1][j_rand]);
+        if (n == 2) printf("%c\n", (char)arr[1][j_rand]);
+        else if (n == 3 || n == 5) printf("%.3f\n", arr[1][j_rand]);
+        else printf("%.0f\n", arr[1][j_rand]);
         break;
     }
 
@@ -117,8 +125,9 @@ int main() {
         }
         int i_rand = rand() % rows;
         printf("Предпоследний столбец: [%d][%d] = ", i_rand, cols - 2);
-        if (n == 3 || n == 5) printf("%.3f\n", arr[i_rand][cols - 2]);
-        else                  printf("%.0f\n", arr[i_rand][cols - 2]);
+        if (n == 2) printf("%c\n", (char)arr[i_rand][cols - 2]);
+        else if (n == 3 || n == 5) printf("%.3f\n", arr[i_rand][cols - 2]);
+        else printf("%.0f\n", arr[i_rand][cols - 2]);
         break;
     }
 
@@ -128,43 +137,43 @@ int main() {
     }
 
     int row;
-	printf("\nВведите номер строки для поиска минимума (0-%d): ", rows - 1);
+    printf("\nВведите номер строки для поиска минимума (0-%d): ", rows - 1);
     if (scanf("%d", &row) != 1 || row < 0 || row >= rows) {
         printf("Ошибка: номер строки должен быть в диапазоне 0..%d.\n", rows - 1);
         return 1;
-	}
-    
-	double minVal = arr[row][0];
+    }
+
+    double minVal = arr[row][0];
     for (int j = 1; j < cols; j++) {
         if (arr[row][j] < minVal) {
             minVal = arr[row][j];
         }
-	}
-	printf("Минимальное значение в строке %lf: ", minVal);
+    }
+    printf("Минимальное значение в строке %lf\n", minVal);
 
     int colm;
-	printf("\nВведите номер столбца для поиска максимума (0-%d): ", cols - 1);
-	double maxVal;
+    printf("\nВведите номер столбца для поиска максимума (0-%d): ", cols - 1);
+    double maxVal;
     if (scanf("%d", &colm) != 1 || colm < 0 || colm >= cols) {
         printf("Ошибка: номер столбца должен быть в диапазоне 0..%d.\n", cols - 1);
         return 1;
     }
 
-	maxVal = arr[0][colm];
+    maxVal = arr[0][colm];
     for (int i = 1; i < rows; i++) {
         if (arr[i][colm] > maxVal) {
             maxVal = arr[i][colm];
-		}
+        }
     }
-    printf("Максимальное значение в столбце %lf: ", maxVal);
+    printf("Максимальное значение в столбце %lf\n", maxVal);
 
     double target;
-	printf("\nВведите число для поиска в массиве на диагонале: ");
+    printf("\nВведите число для поиска в массиве на диагонале: ");
     int found = 0;
-	if (scanf("%lf", &target) != 1) {
+    if (scanf("%lf", &target) != 1) {
         printf("Ошибка: введите корректное число.\n");
         return 1;
-	}
+    }
 
     for (int i = 0; i < rows && i < cols; i++) {
         if (arr[i][i] == target) {
@@ -172,11 +181,11 @@ int main() {
             found = 1;
             break;
         }
-	}
+    }
 
     if (!found) {
         printf("Число %lf не найдено на диагонали.\n", target);
-	}
+    }
 
     puts("\nЗадание 2");
 
@@ -186,7 +195,12 @@ int main() {
             arr2[i][j] = randomValue();
 
     printf("\nИсходный массив:\n");
+    printf("    ");
+    for (int j = 0; j < R; j++)
+        printf("%5d", j);
+    printf("\n");
     for (int i = 0; i < R; i++) {
+        printf("%2d: ", i);
         for (int j = 0; j < R; j++)
             printf("%5d", arr2[i][j]);
         printf("\n");
@@ -196,12 +210,16 @@ int main() {
     transpose(arr2, transposed);
 
     printf("\nТранспонированный массив:\n");
+    printf("    ");
+    for (int j = 0; j < R; j++)
+        printf("%5d", j);
+    printf("\n");
     for (int i = 0; i < R; i++) {
+        printf("%2d: ", i);
         for (int j = 0; j < R; j++)
             printf("%5d", transposed[i][j]);
         printf("\n");
     }
-
 
     puts("\nЗадание 2.2");
 
@@ -263,10 +281,10 @@ int main() {
 
     puts("\nЗадание 2.3");
 
-	int pairsRow = countPairsRow(arr2);
+    int pairsRow = countPairsRow(arr2);
     printf("2.3.1) Пар одинаковых соседей по строке: %d\n", pairsRow);
 
-	int pairsCol = countPairsCol(arr2);
+    int pairsCol = countPairsCol(arr2);
     printf("2.3.2) Пар одинаковых соседей по столбцу: %d\n", pairsCol);
 
     int pairsBoth = pairsRow + pairsCol;
@@ -282,9 +300,9 @@ int main() {
 
     puts("ДЗ");
 
-	double salary[18][12];
+    double salary[18][12];
     const char * months[12] = { "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
-						"Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь" };
+                        "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь" };
     printf("\nВведите зарплаты сотрудников (18 сотрудников, 12 месяцев):\n");
     for (int i = 0; i < 18; i++) {
         printf("Сотрудник %d:\n", i + 1);
@@ -295,21 +313,20 @@ int main() {
                 return 1;
             }
         }
-	}
+    }
 
-	int mounth;
-	printf("\nВведите номер месяца для расчета средней зарплаты (1-12): ");
+    int mounth;
+    printf("\nВведите номер месяца для расчета средней зарплаты (1-12): ");
     if (scanf("%d", &mounth) != 1 || mounth < 1 || mounth > 12) {
         printf("Ошибка: номер месяца должен быть в диапазоне 1..12.\n");
         return 1;
-	}
+    }
 
-	double avg = avgsalary(salary, mounth - 1);
-	printf("Средняя зарплата за %s: %.2f\n", months[mounth - 1], avg);
+    double avg = avgsalary(salary, mounth - 1);
+    printf("Средняя зарплата за %s: %.2f\n", months[mounth - 1], avg);
 
-    
     return 0;
-}      
+}
 
 double fillCell(int n, int i, int j){
 
@@ -348,7 +365,7 @@ double fillCell(int n, int i, int j){
 
 int randomValue()
 {
-    return rand() % 21 - 10;   
+    return rand() % 21 - 10;
 }
 
 void transpose(int src[R][R], int dst[R][R]) {
@@ -363,7 +380,7 @@ int countPairsRow(int arr[R][R])
 {
     int cnt = 0;
     for (int i = 0; i < R; i++)
-        for (int j = 0; j < 6; j++)
+        for (int j = 0; j < R - 1; j++)
             if (arr[i][j] == arr[i][j + 1])
                 cnt++;
     return cnt;
@@ -372,7 +389,7 @@ int countPairsRow(int arr[R][R])
 int countPairsCol(int arr[R][R])
 {
     int cnt = 0;
-    for (int i = 0; i < 6; i++)
+    for (int i = 0; i < R - 1; i++)
         for (int j = 0; j < R; j++)
             if (arr[i][j] == arr[i + 1][j])
                 cnt++;
