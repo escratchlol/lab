@@ -6,7 +6,6 @@
 
 #define Count 2
 
-
 typedef struct {
     int day;
     int month;
@@ -19,14 +18,13 @@ typedef struct {
     float capacity;
     int year;
     Date date;
-}Truck;
+} Truck;
 
 double f(double x);
 int write_in_file(char* filename, Truck tructs[], int size);
 
 int main() {
     setlocale(LC_ALL, "Russian");
-
 
     puts("задание 1");
     char fname[20] = "number.txt";
@@ -57,11 +55,13 @@ int main() {
     puts("Задание 2");
     double step;
     printf("Введите шаг табуляции: ");
-    scanf("%lf", &step);
+    if (scanf("%lf", &step) != 1) {
+        puts("Ошибка ввода шага");
+        return 1;
+    }
 
     int choice;
     printf("Выберите: 1) запись в новый файл 2) дозапись в существующий :");
-
     if (scanf("%d", &choice) != 1 || (choice != 1 && choice != 2)) {
         printf("Ошибка\n");
         return 1;
@@ -81,7 +81,6 @@ int main() {
         }
     }
 
-
     if (step <= 0.0) {
         printf("Ошибка: шаг табуляции должен быть больше 0\n");
     }
@@ -94,8 +93,8 @@ int main() {
         }
         fprintf(out, "|--------------------------|\n");
     }
+    fclose(out);
 
-    puts("задание 3");
     puts("задание 3");
     Truck trucks[Count];
     for (int i = 0; i < Count; i++) {
@@ -113,13 +112,10 @@ int main() {
     }
 
     char fname3[20] = "Tructs.txt";
-    write_in_file(&fname3, trucks, Count);
-
-
+    write_in_file(fname3, trucks, Count);
 
     return 0;
 }
-
 
 double f(double x) {
     return 1.8 * pow(x, 2) - sin(10 * x);
