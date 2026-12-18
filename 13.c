@@ -4,16 +4,13 @@
 #include <ctype.h>
 #include <string.h>
 
-
 int Toupper(const char* str, char* up);
 int exclamation_mark(char* str, int size);
 int change_two_char(char* str);
 int CountTwoLetterWords(const char* str);
 
-
 int main() {
     setlocale(LC_ALL, "Russian");
-
 
     puts("задание 1");
     char name[50];
@@ -58,7 +55,7 @@ int main() {
 int Toupper(const char* str, char* up) {
     int i = 0;
     while (str[i] != '\0') {
-        up[i] = toupper(str[i]);
+        up[i] = (char)toupper((unsigned char)str[i]);
         i++;
     }
     up[i] = '\0';
@@ -66,8 +63,8 @@ int Toupper(const char* str, char* up) {
 }
 
 int exclamation_mark(char* str, int size) {
-    int len = strlen(str);
-    while (len < size - 1) {
+    int len = (int)strlen(str);
+    while (len < size) {
         str[len++] = '!';
     }
     str[len] = '\0';
@@ -75,7 +72,7 @@ int exclamation_mark(char* str, int size) {
 }
 
 int change_two_char(char* str) {
-    int len = strlen(str);
+    int len = (int)strlen(str);
     if (len > 1) {
         char temp = str[0];
         str[0] = str[1];
