@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <time.h>
+#include <string.h>
 
 struct point {
     double x;
@@ -22,22 +23,35 @@ typedef struct {
     float capacity;
     int year;
     Date date;
-}Truck;
+} Truck;
 
 #define Count 2
 typedef struct point Point;
+
 void put_point(Point z);
 float dist(Point z, Point w);
 Point midpoint(Point z, Point w);
 int quarter(Point z);
+void print_window(const char* text);
 
 int main() {
     setlocale(LC_ALL, "Russian");
 
-
     puts("задание 1");
-    Point a = (Point){ .x = 3.0, .y = 4.0, .name = 'A' };
-    Point b = (Point){ .x = 5.0, .y = 6.0, .name = 'B' };
+    Point a, b;
+    printf("Введите координаты точки A (x y): ");
+    if (scanf("%lf %lf", &a.x, &a.y) != 2) {
+        puts("Ошибка ввода");
+        return 1;
+    }
+    a.name = 'A';
+    printf("Введите координаты точки B (x y): ");
+    if (scanf("%lf %lf", &b.x, &b.y) != 2) {
+        puts("Ошибка ввода");
+        return 1;
+    }
+    b.name = 'B';
+
     put_point(a);
     put_point(b);
 
@@ -61,14 +75,14 @@ int main() {
         "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
         "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
     };
-    struct tm* mytime;
-    time_t t;
-    t = time(NULL);
-    mytime = localtime(&t);
-    char buf[64];
-    sprintf(buf, "%d %s", mytime->tm_mday, moths[mytime->tm_mon]);
-    printf("Сегодня: %s\n", buf);
+    time_t t = time(NULL);
+    struct tm* mytime = localtime(&t);
 
+    char buf[128];
+    snprintf(buf, sizeof(buf), "Сегодня: %02d %s %04d, время %02d:%02d:%02d",
+             mytime->tm_mday, moths[mytime->tm_mon], mytime->tm_year + 1900,
+             mytime->tm_hour, mytime->tm_min, mytime->tm_sec);
+    print_window(buf);
 
     puts("задание 3");
     Truck trucks[Count];
@@ -82,7 +96,7 @@ int main() {
         scanf("%f", &trucks[i].capacity);
         printf("Год выпуска: ");
         scanf("%d", &trucks[i].year);
-        printf("Дата регистрации: ");
+        printf("Дата регистрации (дд мм гггг): ");
         scanf("%d %d %d", &trucks[i].date.day, &trucks[i].date.month, &trucks[i].date.year);
     }
 
@@ -119,7 +133,6 @@ int main() {
 }
 
 void put_point(Point z) {
-
     printf("point %c (%.1f, %.1f)\n", z.name, z.x, z.y);
 }
 
@@ -136,19 +149,38 @@ Point midpoint(Point z, Point w) {
 }
 
 int quarter(Point z) {
-    if (z.x > 0 && z.y > 0) {
-        return 1;
+    if (z.x > 0 && z.y > 0) return 1;
+    else if (z.x < 0 && z.y > 0) return 2;
+    else if (z.x < 0 && z.y < 0) return 3;
+    else if (z.x > 0 && z.y < 0) return 4;
+    else return 0;
+}
+
+void print_window(const char* text) {
+    const int W = 80;
+    const int H = 10;
+
+    for (int c = 0; c < W; c++) putchar('*');
+    putchar('\n');
+
+    for (int r = 0; r < H - 2; r++) {
+        putchar('*');
+        if (r == (H - 2) / 2) {
+            int len = (int)strlen(text);
+            int left = (W - 2 - len) / 2;
+            int right = W - 2 - len - left;
+            if (left < 0) left = 0;
+            if (right < 0) right = 0;
+            for (int i = 0; i < left; i++) putchar(' ');
+            fputs(text, stdout);
+            for (int i = 0; i < right; i++) putchar(' ');
+        } else {
+            for (int i = 0; i < W - 2; i++) putchar(' ');
+        }
+        putchar('*');
+        putchar('\n');
     }
-    else if (z.x < 0 && z.y > 0) {
-        return 2;
-    }
-    else if (z.x < 0 && z.y < 0) {
-        return 3;
-    }
-    else if (z.x > 0 && z.y < 0) {
-        return 4;
-    }
-    else {
-        return 0;
-    }
+
+    for (int c = 0; c < W; c++) putchar('*');
+    putchar('\n');
 }
