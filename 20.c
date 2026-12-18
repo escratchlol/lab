@@ -1,9 +1,10 @@
 #include <stdio.h>
 #include <locale.h>
 #include <string.h>
+#include <ctype.h>
 
 double div(double x);
-void bracket_first_last(const char* inname, const char* outname);
+int bracket_first_last(const char* inname, const char* outname);
 
 int main(void) {
     setlocale(LC_ALL, "Russian");
@@ -85,18 +86,16 @@ int main(void) {
     }
 
     char outname3[120];
-    char* dot3 = strrchr(name3, '.');
-    if (dot3 != NULL) {
-        *dot3 = '\0';
-        snprintf(outname3, sizeof(outname3), "%s_br.%s", name3, dot3 + 1);
-        *dot3 = '.';
-    }
-    else {
-        snprintf(outname3, sizeof(outname3), "%s_br", name3);
+    printf("Введите название выходного файла: ");
+    if (scanf("%119s", outname3) != 1) {
+        puts("Ошибка");
+        return 1;
     }
 
-    bracket_first_last(name3, outname3);
-    printf("Результат записан в: %s\n", outname3);
+    if (bracket_first_last(name3, outname3))
+        printf("Результат записан в: %s\n", outname3);
+    else
+        puts("Запись не выполнена");
 
     return 0;
 }
@@ -110,28 +109,33 @@ double div(double x) {
     }
 }
 
-void bracket_first_last(const char* inname, const char* outname) {
-    const char* w1 = "Winter1";
-    const char* w2 = "Winter";
-    long l1 = (long)strlen(w1), l2 = (long)strlen(w2);
-
+int bracket_first_last(const char* inname, const char* outname) {
     FILE* f = fopen(inname, "rb");
     if (f == NULL) {
         puts("ошибка в названии файла");
-        return;
+        return 0;
     }
 
     long first = -1, last = -1;
+    long first_len = 0, last_len = 0;
     char line[1024];
     long base = ftell(f);
+
     while (fgets(line, sizeof(line), f) != NULL) {
-        if (first == -1) {
-            char* p = strstr(line, w1);
-            if (p != NULL)
-                first = base + (p - line);
+        char* p = line;
+        while (*p) {
+            while (*p && isspace((unsigned char)*p)) p++;
+            if (!*p) break;
+            char* start = p;
+            while (*p && !isspace((unsigned char)*p)) p++;
+            long wlen = p - start;
+            if (first == -1) {
+                first = base + (start - line);
+                first_len = wlen;
+            }
+            last = base + (start - line);
+            last_len = wlen;
         }
-        for (char* p = strstr(line, w2); p != NULL; p = strstr(p + 1, w2))
-            last = base + (p - line);
         base = ftell(f);
     }
 
@@ -139,11 +143,8 @@ void bracket_first_last(const char* inname, const char* outname) {
     if (out == NULL) {
         puts("Не удалось создать выходной файл");
         fclose(f);
-        return;
+        return 0;
     }
-
-    if (last == first)
-        last = -1;
 
     rewind(f);
     long pos = 0;
@@ -152,13 +153,14 @@ void bracket_first_last(const char* inname, const char* outname) {
         if (pos == first || pos == last)
             fputc('(', out);
         fputc(c, out);
-        if (first != -1 && pos == first + l1 - 1)
+        if (first != -1 && pos == first + first_len - 1)
             fputc(')', out);
-        if (last != -1 && pos == last + l2 - 1)
+        if (last != -1 && last != first && pos == last + last_len - 1)
             fputc(')', out);
         pos++;
     }
 
     fclose(f);
     fclose(out);
+    return 1;
 }
