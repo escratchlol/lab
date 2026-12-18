@@ -68,7 +68,7 @@ int main()
 
 		if (action == 0) {
 			printf("Выход из программы.\n");
-			break;
+			return 0;
 		}
 
 		if (action == 1) {
@@ -225,7 +225,10 @@ int main()
 		return 1;
 	}
 	x = calculate(selectedFunction, arr_x, n);
-	printf("Результат: %lf\n", x);
+	if (isnan(x))
+		printf("Результат: нет допустимых значений\n");
+	else
+		printf("Результат: %lf\n", x);
 	free(arr_x);
 
 	return 0;
@@ -500,11 +503,20 @@ int tabulate(TFun f, double x1, double x2, double step, int type) {
 
 double calculate(TFun ptrf, double* x, int n) {
 	int i = 0;
-	int imax = 0;
+	int imax = -1;
+	double best = 0.0;
+
 	for (i = 0; i < n; i++) {
-		if (ptrf(x[i]) > ptrf(x[imax])) {
+		double y = ptrf(x[i]);
+		if (isnan(y) || isinf(y)) continue;
+		if (imax == -1 || y > best) {
 			imax = i;
+			best = y;
 		}
+	}
+
+	if (imax == -1) {
+		return NAN;
 	}
 	return x[imax];
 }
