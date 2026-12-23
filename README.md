@@ -115,3 +115,7 @@ app.exe      # Windows
 **Год**: 2026
 
 *Проект создан в образовательных целях*
+
+блок-схема
+
+<img width="1664" height="808" alt="21" src="https://github.com/user-attachments/assets/18ab08de-b568-42ca-bc70-4585c6e2cd4e" />
